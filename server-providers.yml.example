@@ -1,0 +1,93 @@
+﻿# Server Providers Configuration (Optional)
+# This file is loaded AFTER .env.local, so it can override or extend environment variables.
+# Uncomment and configure the sections you need.
+
+# --- LLM Providers -------------------------------------------------------
+
+providers:
+  # OpenRouter: Multiple model access at affordable prices
+  openrouter:
+    apiKey: "your_openrouter_api_key_here"
+    baseUrl: "https://openrouter.ai/api/v1"
+    models:
+      - "deepseek/deepseek-v4-flash"      # Fastest & cheapest
+      - "deepseek/deepseek-v4-pro"        # Better quality
+      - "meta-llama/llama-3.3-70b-instruct"
+
+  # Google Gemini: Very affordable alternative
+  google:
+    apiKey: "your_openrouter_api_key_here"
+    baseUrl: "https://generativelanguage.googleapis.com/v1beta/openai/"
+    models:
+      - "gemini-3-flash-latest"
+      - "gemini-2-flash-exp-1219"
+
+  # Ollama: Local inference (if running locally)
+  # ollama:
+  #   baseUrl: "http://localhost:11434/v1"
+  #   models:
+  #     - "llama2"
+  #     - "mistral"
+
+# --- Text-to-Speech (TTS) -----------------------------------------------
+
+tts:
+  # VoxCPM2: Free, multilingual, voice cloning
+  # Requires: vllm serve openbmb/VoxCPM2 --omni --port 8000
+  voxcpm-tts:
+    baseUrl: "http://localhost:8000/v1"
+    # No API key needed
+
+  # OmniVoice: Free, 600+ languages
+  # Requires: omnivoice-demo --ip 0.0.0.0 --port 8001
+  # omnivoice-tts:
+  #   baseUrl: "http://localhost:8001"
+
+# --- Automatic Speech Recognition (ASR) -----------------------------------------------
+
+asr:
+  # Local Whisper integration
+  # Note: See setup-whisper-local.py for implementation
+  # openai-whisper:
+  #   baseUrl: "http://localhost:8002"  # Custom server
+
+# --- PDF Processing -----------------------------------------------
+
+pdf:
+  # MinERU: Best accuracy for complex documents
+  # Requires: mineru_server --port 8888
+  mineru:
+    baseUrl: "http://localhost:8888"
+    # No API key needed
+
+# --- Image Generation -----------------------------------------------
+
+image:
+  # OpenRouter supports multiple image models
+  # Use your OpenRouter key with image models
+  # Seedream: Affordable image generation
+  seedream:
+    baseUrl: "https://openrouter.ai/api/v1"
+    apiKey: "your_openrouter_api_key_here"
+
+# --- Video Generation (Expensive - Use Sparingly) -----------------------------------------------
+
+video:
+  # Kling: Reasonable video generation prices
+  # kling:
+  #   baseUrl: "https://openrouter.ai/api/v1"
+  #   apiKey: "your_openrouter_api_key_here"
+
+# --- Web Search -----------------------------------------------
+
+webSearch:
+  # Tavily: Web search API (optional)
+  # tavily:
+  #   apiKey: "tvly-..."
+
+# --- Notes -----------------------------------------------
+# 1. All settings in this file override .env.local equivalents
+# 2. Keep your API keys secret! Never commit this file with real keys
+# 3. For local services (Whisper, VoxCPM, MinERU), ensure they're running before starting AI Prof
+# 4. Run setup checks: python test_setup.py (see SETUP_GUIDE.md)
+
